@@ -1,79 +1,35 @@
-# Buildo Недвижимость — Telegram Mini App
+# Buildo Estate Mini App
 
-> **Виртуальный хоум-стейджинг для Авито и ЦИАН**
+> AI-аналитика рынка + персональный shortlist объявлений
 
-Часть экосистемы **Buildo** (https://buildo.ru). MIT licensed. Open source.
+Telegram Mini App (открывается через Telegram-бот).
 
-![Buildo](https://img.shields.io/badge/Buildo-ecosystem-5B8DEF?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+## Локальная разработка
 
----
-
-## Что это
-
-Mini App интерфейс продукта Недвижимость. Telegram WebApp SDK, Vite SPA, Layero/Vercel deploy.
-
-**Сценарий использования (Telegram Mini App):** Загрузка, выбор стиля, превью, оплата
-
----
-
-## Архитектура
-
-```
-Buildo Недвижимость экосистема
-├── shekelstrong/buildo-estate-tg          ← этот репо (Telegram-бот)
-├── shekelstrong/buildo-estate-miniapp    ← Mini App
-└── shekelstrong/buildo-estate-site        ← Маркетинговый сайт
+```bash
+npm install
+npm run dev
+# → http://localhost:5173
 ```
 
----
+## Build
 
-## Стек
-
-| Слой | Технология |
-|---|---|
-| Bot | aiogram 3.x + Redis FSM + Docker |
-| Frontend | Vite + React 19 + Tailwind + Telegram WebApp SDK |
-| Backend | FastAPI + YandexART (inpainting) + ЮKassa |
-| AI (image) | YandexART (inpainting для замены мебели) |
-| AI (text) | MiniMax M3 (описания объявлений) |
-| Deploy | Layero / Vercel / Cloudflare Pages (manual deploy by user) |
-
----
-
-## Монетизация
-
-1490 ₽ за 10 фото / 3990 ₽ за 30 фото (3 стиля)
-
-**Целевая аудитория:** Риелторы, владельцы квартир, застройщики
-**Конкуренты (РФ):** Virtual Staging AI (не в РФ), BoxBrownie (не в РФ), ручная 30-100к
-
----
+```bash
+npm run build
+# → dist/ (committed to repo for Layero static delivery)
+```
 
 ## Деплой
 
-```bash
-cp .env.example .env
-# заполни: TELEGRAM_BOT_TOKEN, OPENROUTER_API_KEY, YOOKASSA_*
-docker compose up --build
-```
+Платформа: **Layero** (static, dist/ precommitted).
 
-Продакшен:
-```bash
-git push origin main  # GitHub Actions → SSH → VPS → docker compose up -d --build
-```
+## Стек
 
----
+- Vite 6 + React 19
+- TypeScript 5.4
+- Tailwind CSS 3.4
+- Brand color: `#EF4444`
 
-## Связанные репо
+## Лицензия
 
-- [buildo-estate-tg](https://github.com/shekelstrong/buildo-estate-tg) — этот репо
-- [buildo-estate-miniapp](https://github.com/shekelstrong/buildo-estate-miniapp)
-- [buildo-estate-site](https://github.com/shekelstrong/buildo-estate-site)
-- [nemo-team-docs/projects/buildo/estate/](https://github.com/shekelstrong/nemo-team-docs/tree/main/projects/buildo/estate) — спецификация
-
----
-
-## License
-
-MIT (c) 2026 Buildo Ecosystem. Inspired by [awesome-generative-ai-apps](https://github.com/Anil-matcha/awesome-generative-ai-apps).
+MIT © 2026 Buildo
